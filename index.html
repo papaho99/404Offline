@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Server Under Maintenance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 100%;
+            height: 100vh;
+            background-color: #ffffff;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Minion Styling */
+        .minion {
+            position: absolute;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 150px;
+            animation: fall 3s ease-in forwards, bounce 0.6s ease-out 3s;
+        }
+        
+        .minion-body {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .minion-eyes {
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 25px;
+            width: 70px;
+        }
+        
+        .eye {
+            width: 30px;
+            height: 35px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .pupil {
+            width: 16px;
+            height: 20px;
+            background-color: #333;
+            border-radius: 50%;
+        }
+        
+        .minion-mouth {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 8px;
+            background-color: #333;
+            border-radius: 50%;
+        }
+        
+        .minion-arms {
+            position: absolute;
+            top: 40px;
+            width: 100%;
+            height: 20px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+        }
+        
+        .arm {
+            width: 30px;
+            height: 15px;
+            background-color: #ffd700;
+            border-radius: 50%;
+        }
+        
+        .minion-legs {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+        
+        .leg {
+            width: 20px;
+            height: 25px;
+            background-color: #333;
+            border-radius: 3px;
+        }
+        
+        /* Blackboard */
+        .blackboard {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 450px;
+            height: 200px;
+            background-color: #1a1a1a;
+            border: 8px solid #8b4513;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            animation: slideIn 0.8s ease-out 3.5s forwards;
+            z-index: 10;
+        }
+        
+        .blackboard-text {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.4;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+        
+        /* Animations */
+        @keyframes fall {
+            0% {
+                top: -150px;
+                opacity: 1;
+            }
+            100% {
+                top: 150px;
+                opacity: 1;
+            }
+        }
+        
+        @keyframes bounce {
+            0% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-30px);
+            }
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        
+        /* Error Code */
+        .error-code {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 72px;
+            font-weight: bold;
+            color: #cccccc;
+            opacity: 0.3;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .minion {
+                width: 80px;
+                height: 100px;
+            }
+            
+            .minion-body {
+                height: 70px;
+            }
+            
+            .minion-eyes {
+                top: 23px;
+                gap: 15px;
+                width: 50px;
+            }
+            
+            .eye {
+                width: 20px;
+                height: 25px;
+            }
+            
+            .pupil {
+                width: 11px;
+                height: 14px;
+            }
+            
+            .blackboard {
+                width: 350px;
+                height: 150px;
+                border: 6px solid #8b4513;
+            }
+            
+            .blackboard-text {
+                font-size: 20px;
+            }
+            
+            .error-code {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-code">404</div>
+    
+    <div class="container">
+        <div class="minion">
+            <div class="minion-body">
+                <div class="minion-eyes">
+                    <div class="eye">
+                        <div class="pupil"></div>
+                    </div>
+                    <div class="eye">
+                        <div class="pupil"></div>
+                    </div>
+                </div>
+                <div class="minion-mouth"></div>
+                <div class="minion-arms">
+                    <div class="arm"></div>
+                    <div class="arm"></div>
+                </div>
+            </div>
+            <div class="minion-legs">
+                <div class="leg"></div>
+                <div class="leg"></div>
+            </div>
+        </div>
+        
+        <div class="blackboard">
+            <div class="blackboard-text">
+                Oops Sorry<br>Server is Under Maintenance
+            </div>
+        </div>
+    </div>
+</body>
+</html>
